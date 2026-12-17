@@ -1,0 +1,9 @@
+# Folders
+.vscode/
+build/
+glad/
+KHR/
+
+# Files
+gl.c
+.DS_Store
