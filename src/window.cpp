@@ -9,7 +9,7 @@ std::string fileReader(const std::string& filePath);
 
 int main()
 {
-    unsigned int VAO, VBO, vertexShader, fragmentShader, shaderProgram;
+    unsigned int VBO, VAO, colorVBO, vertexShader, fragmentShader, shaderProgram;
     int shaderAngleLocation;
     float angle = 0.0f;
 
@@ -30,7 +30,7 @@ int main()
     gladLoadGL((GLADloadfunc)glfwGetProcAddress);
     glEnable(GL_DEPTH_TEST);
 
-    float triangle_vertices[] = {
+    float tetrahedron_vertices[] = {
         0.0f,  0.5f,  0.0f,
         -0.5f, -0.5f,  0.0f,
         0.5f, -0.5f,  0.0f,
@@ -48,20 +48,46 @@ int main()
         0.5f, -0.5f,  0.0f
     };
 
-    glGenBuffers(1, &VBO);
+    float color_tetrahedron_face[] = {
+        1.0f, 0.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 0.0f, 1.0f,
+
+        0.0f, 1.0f, 0.0f, 1.0f,
+        0.0f, 1.0f, 0.0f, 1.0f,
+        0.0f, 1.0f, 0.0f, 1.0f,
+
+        0.0f, 0.0f, 1.0f, 1.0f,
+        0.0f, 0.0f, 1.0f, 1.0f,
+        0.0f, 0.0f, 1.0f, 1.0f,
+
+        1.0f, 1.0f, 0.0f, 1.0f,
+        1.0f, 1.0f, 0.0f, 1.0f,
+        1.0f, 1.0f, 0.0f, 1.0f
+    };
+
     glGenVertexArrays(1, &VAO);
     glBindVertexArray(VAO);
+
+    glGenBuffers(1, &VBO);
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(triangle_vertices), triangle_vertices, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(tetrahedron_vertices), tetrahedron_vertices, GL_STATIC_DRAW);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
+    glGenBuffers(1, &colorVBO);
+    glBindBuffer(GL_ARRAY_BUFFER, colorVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(color_tetrahedron_face), color_tetrahedron_face, GL_STATIC_DRAW);
+    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(1);
+
     vertexShader = glCreateShader(GL_VERTEX_SHADER);
-    glShaderSource(vertexShader, 1, &vertexShaderSource, nullptr);
-    glCompileShader(vertexShader);
     fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(vertexShader, 1, &vertexShaderSource, nullptr);
     glShaderSource(fragmentShader, 1, &fragmentShaderSource, nullptr);
+    glCompileShader(vertexShader);
     glCompileShader(fragmentShader);
+
     shaderProgram = glCreateProgram();
     glAttachShader(shaderProgram, vertexShader);
     glAttachShader(shaderProgram, fragmentShader);

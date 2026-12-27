@@ -1,6 +1,8 @@
 #version 410 core
 uniform float angle;
 layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec4 vCol;
+out vec4 sendColor;
 void main()
 {
     float s = sin(angle), c = cos(angle);
@@ -11,4 +13,5 @@ void main()
     newPos.z = aPos.z * c - aPos.x * s;
 
     gl_Position = vec4(newPos, 1.0);
+    sendColor = vCol;
 }
