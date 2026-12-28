@@ -1,5 +1,6 @@
 #version 410 core
 uniform float angle;
+uniform mat4 tetrahedronModel;
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec4 vCol;
 out vec4 sendColor;
@@ -12,6 +13,6 @@ void main()
     newPos.y = aPos.y;
     newPos.z = aPos.z * c - aPos.x * s;
 
-    gl_Position = vec4(newPos, 1.0);
+    gl_Position = tetrahedronModel * vec4(newPos, 1.0);
     sendColor = vCol;
 }
